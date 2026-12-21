@@ -35,7 +35,7 @@
 <div class="field"><label>YOUR NAME</label><input id="user" placeholder="Enter your name" autocapitalize="none" autocorrect="off" autocomplete="off"></div>
 <div class="field"><label>SECRET CODE</label><input id="pass" type="password" placeholder="Enter secret code" autocapitalize="none" autocorrect="off" autocomplete="off"></div>
 <button class="btn">Open My Surprise 🎁</button>
-<p class="hint">Liquid Glass • Purple Christmas 💜</p></form></main>
+<p class="hint">Hint: itzzz… you know the rest 😉</p></form></main>
 
 <section id="wish">
 <div class="stage" id="stage">
@@ -50,7 +50,7 @@
 <script>
 function login(e){e.preventDefault();
  const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value.trim();
- if(u&&p){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();}
+ if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();}
  else{const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
  return false;}
 
