@@ -23,10 +23,10 @@
 .bigword{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(72px,22vw,170px);letter-spacing:2px;color:rgba(255,255,255,.92);white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.25)}
 #charImg{position:relative;z-index:2;width:min(520px,92vw);height:68svh;object-fit:cover;object-position:top center;border-radius:28px 28px 0 0;animation:pop .6s ease}
 @keyframes pop{from{transform:translateY(40px) scale(.96);opacity:.4}to{transform:none;opacity:1}}
-.caption{position:absolute;z-index:3;bottom:74px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(18px);padding:12px 22px;border-radius:999px;font-weight:600;white-space:nowrap}
+.caption{position:absolute;z-index:3;bottom:74px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(18px);padding:12px 22px;border-radius:999px;font-weight:600;white-space:normal;text-align:center;max-width:86%}
 .dots{position:absolute;z-index:3;bottom:28px;left:24px;display:flex;gap:8px}.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}.dots span.on{background:#fff;width:26px;border-radius:999px}
 .nextbtn{position:absolute;z-index:3;bottom:18px;right:18px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.22);backdrop-filter:blur(16px);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;cursor:pointer}
-</style></head><body><canvas id="snow"></canvas>
+#letterPop{display:none;position:fixed;inset:0;z-index:60;background:rgba(20,5,45,.72);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}#letterPop.show{display:flex}.letter{background:linear-gradient(160deg,#fff7ed,#ede9fe);color:#3b0764;max-width:480px;width:100%;border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:letterIn .7s cubic-bezier(.2,1.4,.4,1)}@keyframes letterIn{from{transform:translateY(70px) scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}.letter h2{font-family:"Playfair Display",serif;font-size:32px}.letter p{margin-top:14px;line-height:1.8}.letter .btn{margin-top:22px}</style></head><body><canvas id="snow"></canvas>
 <main class="login" id="loginPage">
 <img src="santa.webp" alt="Santa peeking" style="width:min(420px,96vw);height:30svh;object-fit:cover;object-position:center 62%;border-radius:28px 28px 0 0;margin:10px 0 4px;position:relative;z-index:0">
 <div class="title"><h1>Merry <span>Christmas</span></h1><p>Santa is peeking… a surprise is waiting 💜</p></div>
@@ -51,11 +51,11 @@
 <p style="margin-top:14px">Ho ho ho, Sunitha! Merry Christmas! May your heart stay warm, your smile stay bright, and may every wish you whisper this Christmas come true. You are truly special — never forget that. 💜🎄</p>
 <button class="btn" style="margin-top:20px" onclick="santaVoice()">🔊 Hear Santa's Wish</button>
 <button class="btn" style="margin-top:12px" onclick="toggleMusic()">🎵 Music On / Off</button>
-<p style="margin-top:16px"><b>— Santa 🎅</b></p></div></section>
+<p style="margin-top:16px"><b>— Santa 🎅</b></p></div></section><div id="letterPop"><div class="letter"><div style="font-size:54px">💌🎅</div><h2>A Letter From Santa</h2><p>Dear Sunitha,<br>Hiiwooo… Merry Christmas! I have a wish for you. Take it please… You are so beautiful. May your Christmas sparkle with purple lights and all the happiness you deserve. 💜</p><p><b>With love, Santa 🎅</b></p><button class="btn" onclick="closeLetter()">Open My Surprise 🎁</button></div></div>
 <script>
 function login(e){e.preventDefault();
  const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value.trim();
- if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();startMusic();setTimeout(santaVoice,1200);}
+ if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();startMusic();setTimeout(()=>{document.getElementById('letterPop').classList.add('show');santaVoice();},900);}
  else{const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
  return false;}
 
@@ -63,6 +63,7 @@ function login(e){e.preventDefault();
 let bgm=new Audio('https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/79/90/31799022-a6a9-0d75-480b-dd35e143314e/mzaf_2317152625797459199.plus.aac.p.m4a');bgm.loop=true;bgm.volume=.55;let playing=false;
 function startMusic(){bgm.play().then(()=>playing=true).catch(()=>{});}
 function toggleMusic(){if(playing){bgm.pause();playing=false;}else startMusic();}
+function closeLetter(){document.getElementById('letterPop').classList.remove('show');}
 function santaVoice(){const a=new Audio('santa-wish.mp3');a.play();}
 const slides=[{img:'slide1.jpg',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.jpg',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.jpg',word:'SPRING!',cap:'Everything feels like spring 🌸',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
 let cur=0,timerSlide;
