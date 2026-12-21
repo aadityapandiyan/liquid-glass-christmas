@@ -20,7 +20,7 @@
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
 .stage{position:relative;max-width:760px;margin:0 auto;border-radius:36px;overflow:hidden;background:linear-gradient(145deg,#7c3aed,#c026d3);min-height:78svh;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.bigword{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(72px,22vw,170px);letter-spacing:2px;color:rgba(255,255,255,.92);white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.bigword{display:none;position:absolute;top:8%;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(72px,22vw,170px);letter-spacing:2px;color:rgba(255,255,255,.92);white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.25)}
 #charImg{position:relative;z-index:2;width:min(520px,92vw);height:68svh;object-fit:cover;object-position:top center;border-radius:28px 28px 0 0;animation:pop .6s ease}
 @keyframes pop{from{transform:translateY(40px) scale(.96);opacity:.4}to{transform:none;opacity:1}}
 .caption{position:absolute;z-index:3;bottom:74px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(18px);padding:12px 22px;border-radius:999px;font-weight:600;white-space:normal;text-align:center;max-width:86%}
@@ -35,12 +35,12 @@
 <div class="field"><label>YOUR NAME</label><input id="user" placeholder="Enter your name" autocapitalize="none" autocorrect="off" autocomplete="off"></div>
 <div class="field"><label>SECRET CODE</label><input id="pass" type="password" placeholder="Enter secret code" autocapitalize="none" autocorrect="off" autocomplete="off"></div>
 <button class="btn">Open My Surprise 🎁</button>
-<p class="hint">Hint: itzzz… you know the rest 😉</p></form></main>
+<p id="err" style="display:none;text-align:center;color:#fda4af;margin-top:12px;font-size:14px">Wrong name or secret code, try again 💜</p><p class="hint">Hint: itzzz… you know the rest 😉</p></form></main>
 
 <section id="wish">
 <div class="stage" id="stage">
  <div class="bigword" id="bigword">JOY!</div>
- <img id="charImg" src="slide1.jpg" alt="Christmas character">
+ <img id="charImg" src="slide1.webp" alt="Christmas character">
  <div class="caption" id="caption">Merry Christmas! 🎄</div>
  <div class="dots"><span class="on"></span><span></span><span></span></div>
  <button class="nextbtn" onclick="nextSlide()">Next ➜</button>
@@ -55,17 +55,17 @@
 <script>
 function login(e){e.preventDefault();
  const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value.trim();
- if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();startMusic();setTimeout(()=>{document.getElementById('letterPop').classList.add('show');santaVoice();},900);}
- else{const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
+ if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);startMusic();document.getElementById('letterPop').classList.add('show');santaVoice();}
+ else{document.getElementById('err').style.display='block';const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
  return false;}
 
 
 let bgm=new Audio('https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/79/90/31799022-a6a9-0d75-480b-dd35e143314e/mzaf_2317152625797459199.plus.aac.p.m4a');bgm.loop=true;bgm.volume=.55;let playing=false;
 function startMusic(){bgm.play().then(()=>playing=true).catch(()=>{});}
 function toggleMusic(){if(playing){bgm.pause();playing=false;}else startMusic();}
-function closeLetter(){document.getElementById('letterPop').classList.remove('show');}
+function closeLetter(){document.getElementById('letterPop').classList.remove('show');showSlide(0);restartAuto();}
 function santaVoice(){bgm.volume=.08;const a=new Audio('santa-wish.mp3');a.play();a.onended=()=>bgm.volume=.55;}
-const slides=[{img:'slide1.jpg',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.jpg',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.jpg',word:'SPRING!',cap:'Everything feels like spring 🌸',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
+const slides=[{img:'slide1.webp',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.webp',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.webp',word:'SING!',cap:'Feel the Christmas music 🎵',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
 let cur=0,timerSlide;
 function showSlide(i){cur=i;const s=slides[i];document.getElementById('bigword').textContent=s.word;document.getElementById('caption').textContent=s.cap;document.getElementById('stage').style.background=s.bg;const im=document.getElementById('charImg');im.src=s.img;im.style.animation='none';void im.offsetWidth;im.style.animation='';document.querySelectorAll('.dots span').forEach((d,j)=>d.className=j===i?'on':'');}
 function nextSlide(){showSlide((cur+1)%slides.length);restartAuto();}
