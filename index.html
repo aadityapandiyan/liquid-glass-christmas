@@ -40,7 +40,7 @@
 <section id="wish">
 <div class="stage" id="stage">
  <div class="bigword" id="bigword">JOY!</div>
- <img id="charImg" src="slide1.webp" alt="Christmas character">
+ <img id="charImg" src="slide1.jpg" alt="Christmas character">
  <div class="caption" id="caption">Merry Christmas! 🎄</div>
  <div class="dots"><span class="on"></span><span></span><span></span></div>
  <button class="nextbtn" onclick="nextSlide()">Next ➜</button>
@@ -54,7 +54,7 @@ function login(e){e.preventDefault();
  else{const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
  return false;}
 
-const slides=[{img:'slide1.webp',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.webp',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.webp',word:'SPRING!',cap:'Everything feels like spring 🌸',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
+const slides=[{img:'slide1.jpg',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.jpg',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.jpg',word:'SPRING!',cap:'Everything feels like spring 🌸',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
 let cur=0,timerSlide;
 function showSlide(i){cur=i;const s=slides[i];document.getElementById('bigword').textContent=s.word;document.getElementById('caption').textContent=s.cap;document.getElementById('stage').style.background=s.bg;const im=document.getElementById('charImg');im.src=s.img;im.style.animation='none';void im.offsetWidth;im.style.animation='';document.querySelectorAll('.dots span').forEach((d,j)=>d.className=j===i?'on':'');}
 function nextSlide(){showSlide((cur+1)%slides.length);restartAuto();}
