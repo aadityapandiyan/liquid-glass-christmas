@@ -3,15 +3,15 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Poppins,sans-serif;background:#2e1065;color:#fff;overflow-x:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:40}
-.login{min-height:100svh;background:linear-gradient(180deg,rgba(46,16,101,.15),rgba(46,16,101,.55)),url('santa.webp') center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 18px 34px}
-.title{text-align:center;margin-bottom:auto;padding-top:36px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.login{min-height:100svh;background:linear-gradient(180deg,rgba(46,16,101,.05),rgba(46,16,101,.35)),url('santa.webp') center 18%/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 18px 34px}
+.title{text-align:center;margin-bottom:34svh;padding-top:28px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .title h1{font-family:'Playfair Display',serif;font-size:clamp(38px,11vw,64px)}.title span{color:#fbbf24}.title p{color:#ede9fe}
-.glass{width:min(420px,100%);background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.55);border-radius:34px;padding:28px 24px;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.2);position:relative;overflow:hidden}
+.glass{width:min(420px,100%);background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(124,58,237,.18));border:1px solid rgba(255,255,255,.55);border-radius:34px;padding:28px 24px;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.2);position:relative;overflow:hidden}
 .glass:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
 .glass h2{font-family:'Playfair Display',serif;font-size:28px;text-align:center}.glass .sub{text-align:center;color:#ede9fe;font-size:14px;margin:6px 0 20px}
-.field{position:relative;margin:18px 0}.field input{width:100%;padding:16px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);color:#fff;font-size:16px;outline:none;backdrop-filter:blur(10px)}
+.field{position:relative;margin:26px 0 18px}.field input{width:100%;padding:16px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);color:#fff;font-size:16px;outline:none;backdrop-filter:blur(10px)}
 .field input::placeholder{color:rgba(255,255,255,.75)}
-.field label{position:absolute;left:18px;top:-9px;font-size:11px;letter-spacing:1px;background:rgba(124,58,237,.85);padding:2px 10px;border-radius:999px}
+.field label{position:absolute;left:18px;top:-22px;z-index:2;font-size:11px;letter-spacing:1px;background:rgba(124,58,237,.85);padding:2px 10px;border-radius:999px}
 .btn{width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(192,38,211,.75));color:#fff;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(14px)}
 .btn:active{transform:scale(.98)}.hint{text-align:center;font-size:13px;color:#ddd6fe;margin-top:14px}
 #wish{display:none;min-height:100svh;background:linear-gradient(rgba(46,16,101,.45),rgba(46,16,101,.92)),url('santa.webp') center/cover;padding:70px 20px;text-align:center}
