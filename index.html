@@ -46,14 +46,24 @@
  <button class="nextbtn" onclick="nextSlide()">Next ➜</button>
 </div>
 <div class="card"><p>May your Christmas sparkle with purple lights, warm hugs, sweet gifts and all the happiness you deserve. ✨</p>
-<p style="margin-top:14px"><b>With love, Aaditya 💜</b></p></div></section>
+<p style="margin-top:14px"><b>With love, Aaditya 💜</b></p></div><div class="card" id="wishes">
+<h2 style="font-family:'Playfair Display',serif;font-size:32px">🎅 Santa's Wish For You</h2>
+<p style="margin-top:14px">Ho ho ho, Sunitha! Merry Christmas! May your heart stay warm, your smile stay bright, and may every wish you whisper this Christmas come true. You are truly special — never forget that. 💜🎄</p>
+<button class="btn" style="margin-top:20px" onclick="santaVoice()">🔊 Hear Santa's Wish</button>
+<button class="btn" style="margin-top:12px" onclick="toggleMusic()">🎵 Music On / Off</button>
+<p style="margin-top:16px"><b>— Santa 🎅 & Aaditya 💜</b></p></div></section>
 <script>
 function login(e){e.preventDefault();
  const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value.trim();
- if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();}
+ if(u.toLowerCase()==='itzzz__sunitha'&&p.toLowerCase()==='sunitha'){document.getElementById('loginPage').style.display='none';document.getElementById('wish').style.display='block';window.scrollTo(0,0);showSlide(0);restartAuto();startMusic();setTimeout(santaVoice,1200);}
  else{const c=document.getElementById('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
  return false;}
 
+
+let audioCtx,playing=false,musicTimer;
+function startMusic(){if(playing)return;audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();playing=true;const notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];let i=0;function step(){if(!playing)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=notes[i%notes.length];g.gain.setValueAtTime(.10,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.32);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.34);i++;musicTimer=setTimeout(step,340);}step();}
+function toggleMusic(){if(playing){playing=false;clearTimeout(musicTimer);}else startMusic();}
+function santaVoice(){const text="Ho ho ho! Merry Christmas, Sunitha! May your heart stay warm, your smile stay bright, and may every wish you whisper this Christmas come true. You are truly special. With love, Santa and Aaditya.";const u=new SpeechSynthesisUtterance(text);u.rate=.85;u.pitch=.65;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);}
 const slides=[{img:'slide1.jpg',word:'JOY!',cap:'Merry Christmas, Sunitha! 💜',bg:'linear-gradient(145deg,#7c3aed,#c026d3)'},{img:'slide2.jpg',word:'GLOW!',cap:'You glow like sunset 🌅',bg:'linear-gradient(145deg,#4c1d95,#86198f)'},{img:'slide3.jpg',word:'SPRING!',cap:'Everything feels like spring 🌸',bg:'linear-gradient(145deg,#0f766e,#7c3aed)'}];
 let cur=0,timerSlide;
 function showSlide(i){cur=i;const s=slides[i];document.getElementById('bigword').textContent=s.word;document.getElementById('caption').textContent=s.cap;document.getElementById('stage').style.background=s.bg;const im=document.getElementById('charImg');im.src=s.img;im.style.animation='none';void im.offsetWidth;im.style.animation='';document.querySelectorAll('.dots span').forEach((d,j)=>d.className=j===i?'on':'');}
